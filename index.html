@@ -1,0 +1,2520 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Alchemy of Code & Rhythm: Live Coding Hip Hop with Strudel & Sonic Pi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4338ca',
+                        secondary: '#6366f1',
+                        accent: '#8b5cf6',
+                        neutral: '#1f2937',
+                        'neutral-light': '#6b7280',
+                        'neutral-lighter': '#9ca3af'
+                    },
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(67, 56, 202, 0.1) 0%, rgba(139, 92, 246, 0.05) 100%);
+        }
+        .text-shadow {
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .code-block {
+            background: #1e293b;
+            border-left: 4px solid #4338ca;
+        }
+        .toc-fixed {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            height: 100vh;
+            background: white;
+            border-right: 1px solid #e5e7eb;
+            z-index: 50;
+            overflow-y: auto;
+            padding: 2rem 1.5rem;
+        }
+        .main-content {
+            margin-left: 280px;
+            min-height: 100vh;
+        }
+        .toc-link {
+            transition: all 0.2s ease;
+        }
+        .toc-link:hover {
+            color: #4338ca;
+            padding-left: 0.5rem;
+        }
+        .section-divider {
+            background: linear-gradient(90deg, #4338ca 0%, transparent 100%);
+            height: 2px;
+        }
+        .collapsible-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        .collapsible-content.expanded {
+            max-height: 1000px;
+        }
+    </style>
+  </head>
+
+  <body class="font-sans text-neutral bg-gray-50 overflow-x-hidden">
+
+    <!-- Fixed Table of Contents -->
+    <nav class="toc-fixed">
+      <div class="mb-8">
+        <h3 class="font-serif text-lg font-bold text-neutral mb-4">Contents</h3>
+        <ul class="space-y-2 text-sm">
+          <li>
+            <a href="#introduction" class="toc-link block text-neutral-light hover:text-primary">Introduction</a>
+          </li>
+          <li>
+            <a href="#executive-summary" class="toc-link block text-neutral-light hover:text-primary">Executive Summary</a>
+          </li>
+          <li>
+            <a href="#strudel-guide" class="toc-link block text-neutral-light hover:text-primary">Strudel Live Coding</a>
+          </li>
+          <li class="ml-4">
+            <a href="#strudel-core" class="toc-link block text-neutral-lighter hover:text-primary">Core Functions</a>
+          </li>
+          <li class="ml-4">
+            <a href="#strudel-composition" class="toc-link block text-neutral-lighter hover:text-primary">Composition Strategies</a>
+          </li>
+          <li class="ml-4">
+            <a href="#strudel-performance" class="toc-link block text-neutral-lighter hover:text-primary">Performance Techniques</a>
+          </li>
+          <li>
+            <a href="#sonic-guide" class="toc-link block text-neutral-light hover:text-primary">Sonic Pi Live Coding</a>
+          </li>
+          <li class="ml-4">
+            <a href="#sonic-core" class="toc-link block text-neutral-lighter hover:text-primary">Core Functions</a>
+          </li>
+          <li class="ml-4">
+            <a href="#sonic-composition" class="toc-link block text-neutral-lighter hover:text-primary">Composition Strategies</a>
+          </li>
+          <li class="ml-4">
+            <a href="#sonic-performance" class="toc-link block text-neutral-lighter hover:text-primary">Performance Techniques</a>
+          </li>
+          <li>
+            <a href="#comparative-analysis" class="toc-link block text-neutral-light hover:text-primary">Comparative Analysis</a>
+          </li>
+          <li>
+            <a href="#conclusion" class="toc-link block text-neutral-light hover:text-primary">Conclusion</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Hero Section -->
+      <section id="introduction" class="relative min-h-screen hero-gradient">
+        <div class="container mx-auto px-8 pt-16">
+          <!-- Bento Grid Layout -->
+          <div class="grid grid-cols-12 gap-6 h-auto">
+            <!-- Main Title Block -->
+            <div class="col-span-12 lg:col-span-8 flex flex-col justify-center">
+              <div class="space-y-6">
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-7xl font-bold text-neutral text-shadow italic leading-tight">
+                  The Alchemy of
+                  <br>
+                  <span class="text-primary">Code & Rhythm</span>
+                </h1>
+                <p class="text-lg sm:text-xl lg:text-2xl text-neutral-light font-light leading-relaxed max-w-3xl">
+                  Live coding hip hop represents a revolutionary fusion of programming artistry and musical expression, where algorithms become instruments and syntax transforms into sound.
+                </p>
+              </div>
+            </div>
+
+            <!-- Visual Element -->
+            <div class="col-span-12 lg:col-span-4 flex flex-col justify-center items-center">
+              <div class="relative w-full h-64 lg:h-80 bg-gradient-to-br from-primary/20 to-accent/20 rounded-2xl overflow-hidden">
+                <img src="https://kimi-img.moonshot.cn/pub/icon/spinner.svg" alt="Abstract visualization of music and code fusion" class="w-full h-full object-cover opacity-60" size="medium" aspect="wide" query="abstract music code visualization" referrerpolicy="no-referrer" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+              </div>
+            </div>
+
+            <!-- Key Highlights -->
+            <div class="col-span-12 grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+              <div class="bg-white/80 backdrop-blur-sm p-6 rounded-xl border border-gray-200">
+                <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                  <i class="fas fa-code text-primary text-xl"></i>
+                </div>
+                <h3 class="font-semibold text-neutral mb-2">Dual Platforms</h3>
+                <p class="text-neutral-light text-sm">Comprehensive guides for both Strudel and Sonic Pi environments</p>
+              </div>
+              <div class="bg-white/80 backdrop-blur-sm p-6 rounded-xl border border-gray-200">
+                <div class="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center mb-4">
+                  <i class="fas fa-music text-secondary text-xl"></i>
+                </div>
+                <h3 class="font-semibold text-neutral mb-2">Hip Hop Focus</h3>
+                <p class="text-neutral-light text-sm">Genre-specific patterns, effects, and composition techniques</p>
+              </div>
+              <div class="bg-white/80 backdrop-blur-sm p-6 rounded-xl border border-gray-200">
+                <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mb-4">
+                  <i class="fas fa-bolt text-accent text-xl"></i>
+                </div>
+                <h3 class="font-semibold text-neutral mb-2">Live Performance</h3>
+                <p class="text-neutral-light text-sm">Real-time coding techniques for dynamic musical expression</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Executive Summary -->
+      <section id="executive-summary" class="py-16 bg-white">
+        <div class="container mx-auto px-8">
+          <div class="max-w-4xl mx-auto">
+            <div class="section-divider mb-8"></div>
+            <h2 class="font-serif text-4xl font-bold text-neutral mb-8">Executive Summary</h2>
+
+            <div class="prose prose-lg max-w-none">
+              <p class="text-xl text-neutral-light leading-relaxed mb-6">
+                This comprehensive guide explores the intersection of programming and musical creativity through live coding hip hop using two powerful platforms: <strong>Strudel</strong> and <strong>Sonic Pi</strong>. Each system offers unique approaches to real-time music creation, from Strudel's functional, pattern-based architecture to Sonic Pi's live_loop construct for layered rhythmic manipulation.
+              </p>
+
+              <div class="grid md:grid-cols-2 gap-8 my-8">
+                <div class="bg-gray-50 p-6 rounded-xl">
+                  <h3 class="font-semibold text-primary mb-3">Strudel Focus</h3>
+                  <ul class="space-y-2 text-neutral-light">
+                    <li>• Pattern-based functional programming</li>
+                    <li>•
+                      <code class="bg-gray-200 px-2 py-1 rounded">stack()</code>,
+                      <code class="bg-gray-200 px-2 py-1 rounded">every()</code>,
+                      <code class="bg-gray-200 px-2 py-1 rounded">degradeBy()</code> functions
+                    </li>
+                    <li>• Real-time pattern evolution</li>
+                    <li>• Hip hop-specific sound manipulation</li>
+                  </ul>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-xl">
+                  <h3 class="font-semibold text-secondary mb-3">Sonic Pi Focus</h3>
+                  <ul class="space-y-2 text-neutral-light">
+                    <li>•
+                      <code class="bg-gray-200 px-2 py-1 rounded">live_loop</code> construct architecture
+                    </li>
+                    <li>• Layered rhythmic pattern control</li>
+                    <li>• Built-in synthesis and sampling</li>
+                    <li>• Real-time loop manipulation</li>
+                  </ul>
+                </div>
+              </div>
+
+              <p class="text-lg text-neutral-light leading-relaxed">
+                The guide provides practical code examples and techniques for building everything from simple grooves to complex, dynamic compositions, emphasizing both live performance capabilities and studio production workflows for hip hop music creation.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Strudel Guide -->
+      <section id="strudel-guide" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-8">
+          <div class="max-w-6xl mx-auto">
+            <div class="section-divider mb-8"></div>
+            <h2 class="font-serif text-4xl font-bold text-neutral mb-8">Strudel Live Coding: A Hip Hop Focus</h2>
+
+            <!-- Core Functions -->
+            <div id="strudel-core" class="mb-16">
+              <h3 class="font-serif text-2xl font-semibold text-primary mb-8">Core Functions and Syntax</h3>
+
+              <!-- Tempo Control -->
+              <div class="mb-8 bg-white rounded-xl p-6 border border-gray-200">
+                <button class="collapsible-trigger w-full text-left" onclick="toggleCollapsible(this)">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-lg text-neutral">Tempo Control:
+                      <code>setCps(n)</code> and
+                      <code>setCpm(n)</code>
+                    </h4>
+                    <i class="fas fa-chevron-down text-neutral-light transition-transform"></i>
+                  </div>
+                </button>
+                <div class="collapsible-content mt-4">
+                  <p class="text-neutral-light mb-4">
+                    In Strudel, the global tempo is controlled by setting the number of cycles per second (<code>setCps</code>) or cycles per minute (<code>setCpm</code>). A cycle is the fundamental unit of time, with all patterns synchronized to it.
+                    <a href="https://tilde.club/~moondog8/stuff/2024-10-24-strudel-live-code-cheat-sheet/" class="text-primary hover:underline ml-1" target="_blank">[187]</a>
+                  </p>
+                  <div class="code-block p-4 rounded-lg mb-4">
+                    <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code>// Default tempo: 1 cycle per second (60 BPM)
+setCps(1);
+
+// Set hip hop tempo (90 BPM)
+setCps(1.5); // 90 BPM / 60 seconds = 1.5 cycles per second
+
+// Alternative using cycles per minute
+setCpm(90); // Directly set to 90 BPM</code></pre>
+                  </div>
+                  <p class="text-neutral-light text-sm italic">
+                    This function is crucial for establishing the groove and feel of your track, allowing you to match classic hip hop tempos from laid-back boom-bap to modern trap.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Sound Generation -->
+              <div class="mb-8 bg-white rounded-xl p-6 border border-gray-200">
+                <button class="collapsible-trigger w-full text-left" onclick="toggleCollapsible(this)">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-lg text-neutral">Sound Generation:
+                      <code>s("pattern")</code> and
+                      <code>note("notes")</code>
+                    </h4>
+                    <i class="fas fa-chevron-down text-neutral-light transition-transform"></i>
+                  </div>
+                </button>
+                <div class="collapsible-content mt-4">
+                  <p class="text-neutral-light mb-4">
+                    The primary method for creating sound uses the <code>s()</code> function for rhythmic patterns and <code>note()</code> for melodic content.
+                    <a href="https://mirakl.tech/beats-bytes-and-basslines-an-introduction-to-live-coding-with-strudel-cc-4d378e86d5b7" class="text-primary hover:underline ml-1" target="_blank">[164]</a>
+                  </p>
+                  <div class="grid md:grid-cols-2 gap-4 mb-4">
+                    <div class="code-block p-4 rounded-lg">
+                      <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code>// Basic drum pattern
+s("bd sd") // Kick + snare, dividing cycle in two
+
+// Complex rhythm
+s("bd*3 sd hh*4 cp")</code></pre>
+                    </div>
+                    <div class="code-block p-4 rounded-lg">
+                      <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code>// Melodic patterns
+note("c e g") // C major triplet
+note("a2 c3 e3 g3") // A minor 7th</code></pre>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Layering and Structuring -->
+              <div class="mb-8 bg-white rounded-xl p-6 border border-gray-200">
+                <button class="collapsible-trigger w-full text-left" onclick="toggleCollapsible(this)">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-lg text-neutral">Layering and Structuring Patterns</h4>
+                    <i class="fas fa-chevron-down text-neutral-light transition-transform"></i>
+                  </div>
+                </button>
+                <div class="collapsible-content mt-4">
+                  <div class="space-y-6">
+                    <!-- Stack Function -->
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-2">
+                        <code>stack(pattern1, pattern2)</code>
+                      </h5>
+                      <p class="text-neutral-light mb-3">Combines multiple patterns to play simultaneously, creating layered textures.
+                        <a href="https://mirakl.tech/beats-bytes-and-basslines-an-introduction-to-live-coding-with-strudel-cc-4d378e86d5b7" class="text-primary hover:underline ml-1" target="_blank">[164]</a>
+                      </p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code>// Layer drums and hi-hats
+stack(
+  s("bd sd"),           // Kick + snare
+  s("hh*8").gain(0.3)   // Hi-hats at lower volume
+)</code></pre>
+                      </div>
+                    </div>
+
+                    <!-- Every Function -->
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-2">
+                        <code>every(n, func, pattern)</code>
+                      </h5>
+                      <p class="text-neutral-light mb-3">Applies periodic variation to patterns, creating dynamic evolution over time.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code>// Double speed every 4 cycles
+every(4, x => x.speed(2), s("bd sd"))
+
+// Add fill every 8 cycles
+every(8, x => x.add(s("cp*4")), mainBeat)</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Composition Strategies -->
+            <div id="strudel-composition" class="mb-16">
+              <h3 class="font-serif text-2xl font-semibold text-primary mb-8">Iterative Composition Strategies</h3>
+
+              <!-- Building Grooves -->
+              <div class="mb-8 bg-white rounded-xl p-6 border border-gray-200">
+                <button class="collapsible-trigger w-full text-left" onclick="toggleCollapsible(this)">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-lg text-neutral">Building a Groove from the Ground Up</h4>
+                    <i class="fas fa-chevron-down text-neutral-light transition-transform"></i>
+                  </div>
+                </button>
+                <div class="collapsible-content mt-4">
+                  <div class="space-y-6">
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-3">Step 1: Simple Drum Pattern</h5>
+                      <p class="text-neutral-light mb-3">Start with a foundational pattern using kick and snare.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code>// Classic boom-bap foundation
+const drums = s("bd sd bd sd").bank("RolandTR909");</code></pre>
+                      </div>
+                    </div>
+
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-3">Step 2: Add Hi-Hats and Percussion</h5>
+                      <p class="text-neutral-light mb-3">Layer rhythmic interest with controlled volume and randomness.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code>// Hi-hats with variation
+const hats = s("hh*8")
+  .gain(0.3)           // Lower volume
+  .degradeBy(0.2);     // Random removal</code></pre>
+                      </div>
+                    </div>
+
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-3">Step 3: Bassline Integration</h5>
+                      <p class="text-neutral-light mb-3">Add filtered bass for sub-heavy foundation.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code>// Sub-bass foundation
+const bass = note("c2 ~ c2 ~ e2 ~ g1 ~")
+  .sound("sawtooth")
+  .lpf(500);           // Low-pass filter</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Effects and Modulation -->
+              <div class="mb-8 bg-white rounded-xl p-6 border border-gray-200">
+                <button class="collapsible-trigger w-full text-left" onclick="toggleCollapsible(this)">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-lg text-neutral">Applying Effects and Modulation</h4>
+                    <i class="fas fa-chevron-down text-neutral-light transition-transform"></i>
+                  </div>
+                </button>
+                <div class="collapsible-content mt-4">
+                  <div class="space-y-6">
+                    <!-- Filtering -->
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-2">Filtering Basslines</h5>
+                      <p class="text-neutral-light mb-3">Shape bass sounds with low-pass filters for classic hip hop sub-bass.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code>// Classic filtered bass
+note("c2 g2 c3")
+  .sound("sine")
+  .lpf(400)     // Cutoff frequency
+  .lpq(0.8);    // Resonance</code></pre>
+                      </div>
+                    </div>
+
+                    <!-- Delay Effects -->
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-2">Delay for Space and Depth</h5>
+                      <p class="text-neutral-light mb-3">Add spatial dimension to melodic elements and vocals.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code>// Stereo delay on melodic elements
+note("c4 e4 g4")
+  .delay(0.5)           // Delay time
+  .delaytime(0.3, 0.7); // Left/right times</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Performance Techniques -->
+            <div id="strudel-performance" class="mb-16">
+              <h3 class="font-serif text-2xl font-semibold text-primary mb-8">Live Coding Performance Techniques</h3>
+
+              <!-- Real-Time Evaluation -->
+              <div class="mb-8 bg-white rounded-xl p-6 border border-gray-200">
+                <button class="collapsible-trigger w-full text-left" onclick="toggleCollapsible(this)">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-lg text-neutral">Real-Time Code Evaluation</h4>
+                    <i class="fas fa-chevron-down text-neutral-light transition-transform"></i>
+                  </div>
+                </button>
+                <div class="collapsible-content mt-4">
+                  <p class="text-neutral-light mb-4">
+                    Strudel's REPL (Read-Eval-Print Loop) environment enables immediate feedback, allowing performers to experiment and modify patterns while music plays continuously.
+                  </p>
+                  <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-4">
+                    <div class="flex">
+                      <div class="flex-shrink-0">
+                        <i class="fas fa-lightbulb text-yellow-400"></i>
+                      </div>
+                      <div class="ml-3">
+                        <p class="text-sm text-yellow-800">
+                          <strong>Performance Tip:</strong> Keep backup patterns ready and comment/uncomment layers during performance for dynamic arrangement changes.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Hip Hop Specific Patterns -->
+              <div class="mb-8 bg-white rounded-xl p-6 border border-gray-200">
+                <button class="collapsible-trigger w-full text-left" onclick="toggleCollapsible(this)">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-lg text-neutral">Hip Hop-Specific Patterns and Effects</h4>
+                    <i class="fas fa-chevron-down text-neutral-light transition-transform"></i>
+                  </div>
+                </button>
+                <div class="collapsible-content mt-4">
+                  <div class="space-y-6">
+                    <!-- Drum Machine Emulation -->
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-3">Classic Drum Machine Emulation</h5>
+                      <p class="text-neutral-light mb-3">Use <code>bank()</code> for authentic TR-808/TR-909 sounds.
+                        <a href="https://mirakl.tech/beats-bytes-and-basslines-an-introduction-to-live-coding-with-strudel-cc-4d378e86d5b7" class="text-primary hover:underline ml-1" target="_blank">[164]</a>
+                      </p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code>// Classic 909 hip hop pattern
+s("bd!2 sd!3 bd sd")
+  .bank("RolandTR909")
+  .gain(0.8);</code></pre>
+                      </div>
+                    </div>
+
+                    <!-- Organic Feel -->
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-3">Achieving an Organic, Sampled Feel</h5>
+                      <p class="text-neutral-light mb-3">Use <code>degradeBy()</code> and <code>ribbon()</code> for humanized, sampled textures.
+                        <a href="https://mirakl.tech/beats-bytes-and-basslines-an-introduction-to-live-coding-with-strudel-cc-4d378e86d5b7" class="text-primary hover:underline ml-1" target="_blank">[434]</a>
+                      </p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code>// "Worn" sampled texture
+s("hh*8")
+  .degradeBy(0.3)      // Random removal
+  .ribbon(40, 2);      // Polyrhythmic offset</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Full Composition Example -->
+              <div class="mb-8 bg-white rounded-xl p-6 border border-gray-200">
+                <button class="collapsible-trigger w-full text-left" onclick="toggleCollapsible(this)">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-lg text-neutral">Full Hip Hop Composition Example</h4>
+                    <i class="fas fa-chevron-down text-neutral-light transition-transform"></i>
+                  </div>
+                </button>
+                <div class="collapsible-content mt-4">
+                  <div class="code-block p-4 rounded-lg">
+                    <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code>// Set tempo to 95 BPM
+setCps(95/60/4);
+
+// Define patterns with variation
+const mainBeat = s("bd sd bd sd").bank("RolandTR909");
+const fill = s("bd*4 sd*4");
+const hats = s("hh*8").gain(0.3).degradeBy(0.2);
+const bass = note("c2 ~ c2 ~ e2 ~ g1 ~")
+  .sound("sawtooth")
+  .lpf(500)
+  .delay(0.5);
+
+// Stack and add periodic variation
+stack(
+  every(4, () => fill, mainBeat),
+  hats,
+  bass
+);</code></pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sonic Pi Guide -->
+      <section id="sonic-guide" class="py-16 bg-white">
+        <div class="container mx-auto px-8">
+          <div class="max-w-6xl mx-auto">
+            <div class="section-divider mb-8"></div>
+            <h2 class="font-serif text-4xl font-bold text-neutral mb-8">Sonic Pi Live Coding: A Hip Hop Focus</h2>
+
+            <!-- Core Functions -->
+            <div id="sonic-core" class="mb-16">
+              <h3 class="font-serif text-2xl font-semibold text-secondary mb-8">Core Functions and Syntax</h3>
+
+              <!-- Live Loop -->
+              <div class="mb-8 bg-gray-50 rounded-xl p-6 border border-gray-200">
+                <button class="collapsible-trigger w-full text-left" onclick="toggleCollapsible(this)">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-lg text-neutral">The Live Loop: The Heart of Performance</h4>
+                    <i class="fas fa-chevron-down text-neutral-light transition-transform"></i>
+                  </div>
+                </button>
+                <div class="collapsible-content mt-4">
+                  <p class="text-neutral-light mb-4">
+                    The <code>live_loop</code> is Sonic Pi's fundamental building block, creating repeating musical loops that can be modified in real-time without stopping playback.
+                  </p>
+                  <div class="code-block p-4 rounded-lg mb-4">
+                    <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code># Basic live loop structure
+live_loop :drums do
+  sample :bd_808
+  sleep 1
+  sample :elec_hi_snare
+  sleep 1
+end
+
+# Multiple synchronized loops
+live_loop :bass do
+  use_synth :prophet
+  play :c2
+  sleep 2
+end</code></pre>
+                  </div>
+                  <p class="text-neutral-light text-sm italic">
+                    This modular approach allows building complex compositions layer by layer, with each element independently controllable during performance.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Playing Sounds -->
+              <div class="mb-8 bg-gray-50 rounded-xl p-6 border border-gray-200">
+                <button class="collapsible-trigger w-full text-left" onclick="toggleCollapsible(this)">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-lg text-neutral">Playing Sounds: Notes and Samples</h4>
+                    <i class="fas fa-chevron-down text-neutral-light transition-transform"></i>
+                  </div>
+                </button>
+                <div class="collapsible-content mt-4">
+                  <div class="space-y-6">
+                    <!-- Playing Notes -->
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-2">
+                        <code>play note, options</code>
+                      </h5>
+                      <p class="text-neutral-light mb-3">Generate melodic content with note names or MIDI numbers, with optional parameters for sound shaping.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code># Simple note
+play :c4
+
+# Note with parameters
+play :c4, sustain: 0.5, release: 1, amp: 0.8
+
+# Melodic sequence
+play_pattern_timed [:c4, :e4, :g4], [1, 1, 2]</code></pre>
+                      </div>
+                    </div>
+
+                    <!-- Playing Samples -->
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-2">
+                        <code>sample name, options</code>
+                      </h5>
+                      <p class="text-neutral-light mb-3">Use pre-recorded sounds from Sonic Pi's extensive library, perfect for hip hop drum programming.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code># Basic samples
+sample :bd_808
+sample :elec_hi_snare
+
+# Manipulated samples
+sample :bd_808, rate: 0.5  // Half speed, deeper
+sample :amen_break, rate: 0.8, amp: 0.6</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sound Design -->
+              <div class="mb-8 bg-gray-50 rounded-xl p-6 border border-gray-200">
+                <button class="collapsible-trigger w-full text-left" onclick="toggleCollapsible(this)">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-lg text-neutral">Sound Design and Synthesis</h4>
+                    <i class="fas fa-chevron-down text-neutral-light transition-transform"></i>
+                  </div>
+                </button>
+                <div class="collapsible-content mt-4">
+                  <div class="space-y-6">
+                    <!-- Synth Selection -->
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-2">
+                        <code>use_synth :name</code>
+                      </h5>
+                      <p class="text-neutral-light mb-3">Select from various built-in synthesizers for different tonal characteristics.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code># Prophet for warm basslines
+use_synth :prophet
+play :c2, sustain: 2
+
+# Pluck for melodic elements
+use_synth :pluck
+play_pattern_timed [:c4, :e4, :g4], [0.5, 0.5, 1]</code></pre>
+                      </div>
+                    </div>
+
+                    <!-- Effects -->
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-2">
+                        <code>with_fx :name do ... end</code>
+                      </h5>
+                      <p class="text-neutral-light mb-3">Apply effects to blocks of code for rich sound design possibilities.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code># Reverb for space
+with_fx :reverb do
+  sample :guit_em9
+  sleep 2
+end
+
+# Distortion for grit
+with_fx :distortion, distort: 0.3 do
+  use_synth :prophet
+  play :c2, sustain: 1
+end</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Composition Strategies -->
+            <div id="sonic-composition" class="mb-16">
+              <h3 class="font-serif text-2xl font-semibold text-secondary mb-8">Iterative Composition Strategies</h3>
+
+              <!-- Layering Loops -->
+              <div class="mb-8 bg-gray-50 rounded-xl p-6 border border-gray-200">
+                <button class="collapsible-trigger w-full text-left" onclick="toggleCollapsible(this)">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-lg text-neutral">Layering Loops for a Full Beat</h4>
+                    <i class="fas fa-chevron-down text-neutral-light transition-transform"></i>
+                  </div>
+                </button>
+                <div class="collapsible-content mt-4">
+                  <div class="space-y-6">
+                    <!-- Kick and Snare -->
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-3">Creating a Kick and Snare Loop</h5>
+                      <p class="text-neutral-light mb-3">Foundation of hip hop beat with classic boom-bap pattern.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code># Classic boom-bap foundation
+live_loop :drums do
+  sample :bd_808
+  sleep 1
+  sample :elec_hi_snare
+  sleep 1
+  sample :bd_808
+  sleep 1
+  sample :elec_hi_snare
+  sleep 1
+end</code></pre>
+                      </div>
+                    </div>
+
+                    <!-- Hi-Hats with Randomization -->
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-3">Adding Hi-Hat Loop with Randomization</h5>
+                      <p class="text-neutral-light mb-3">Create another live_loop for hi-hats with probabilistic variations.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code># Hi-hats with variation
+live_loop :hats do
+  sample :drum_cymbal_closed
+  sleep 0.5
+  sample :drum_cymbal_closed if one_in(3)  // Random skip
+  sleep 0.5
+end</code></pre>
+                      </div>
+                    </div>
+
+                    <!-- Sampled Breakbeat -->
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-3">Layering Sampled Breakbeat</h5>
+                      <p class="text-neutral-light mb-3">Add vintage texture with manipulated breakbeat samples.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code># Breakbeat layer
+live_loop :breakbeat do
+  with_fx :reverb, mix: 0.3 do
+    sample :amen_break, rate: 0.85, amp: 0.4
+    sleep 4
+  end
+end</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Building Melodic Elements -->
+              <div class="mb-8 bg-gray-50 rounded-xl p-6 border border-gray-200">
+                <button class="collapsible-trigger w-full text-left" onclick="toggleCollapsible(this)">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-lg text-neutral">Building Melodic and Harmonic Elements</h4>
+                    <i class="fas fa-chevron-down text-neutral-light transition-transform"></i>
+                  </div>
+                </button>
+                <div class="collapsible-content mt-4">
+                  <div class="space-y-6">
+                    <!-- Simple Melodies -->
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-2">
+                        <code>play_pattern_timed</code>
+                      </h5>
+                      <p class="text-neutral-light mb-3">Create memorable melodic phrases with controlled rhythm.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code># Simple melodic hook
+live_loop :melody do
+  use_synth :pluck
+  play_pattern_timed [:c4, :e4, :g4, :c5], [1, 1, 1, 2]
+end</code></pre>
+                      </div>
+                    </div>
+
+                    <!-- Scales and Chords -->
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-2">Incorporating Scales and Chords</h5>
+                      <p class="text-neutral-light mb-3">Use Sonic Pi's scale and chord functions for harmonically rich content.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code># Scale-based melody
+live_loop :bassline do
+  use_synth :prophet
+  notes = scale(:c2, :minor).tick
+  play notes, sustain: 1.5, release: 0.5
+  sleep 2
+end</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Evolving Composition -->
+              <div class="mb-8 bg-gray-50 rounded-xl p-6 border border-gray-200">
+                <button class="collapsible-trigger w-full text-left" onclick="toggleCollapsible(this)">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-lg text-neutral">Evolving the Composition</h4>
+                    <i class="fas fa-chevron-down text-neutral-light transition-transform"></i>
+                  </div>
+                </button>
+                <div class="collapsible-content mt-4">
+                  <p class="text-neutral-light mb-4">
+                    Sonic Pi's real-time modification capabilities allow for dynamic evolution of musical elements during performance.
+                  </p>
+                  <div class="code-block p-4 rounded-lg mb-4">
+                    <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code># Conditional changes based on time
+live_loop :evolving_drums do
+  if tick > 16  # After 16 cycles
+    sample :bd_808, rate: 1.2  // Faster kick
+  else
+    sample :bd_808
+  end
+  sleep 1
+end</code></pre>
+                  </div>
+                  <p class="text-neutral-light text-sm italic">
+                    Press Alt+R to apply code changes in real-time without stopping playback, enabling seamless transitions and dynamic improvisation.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Performance Techniques -->
+            <div id="sonic-performance" class="mb-16">
+              <h3 class="font-serif text-2xl font-semibold text-secondary mb-8">Live Coding Performance Techniques</h3>
+
+              <!-- Real-Time Manipulation -->
+              <div class="mb-8 bg-gray-50 rounded-xl p-6 border border-gray-200">
+                <button class="collapsible-trigger w-full text-left" onclick="toggleCollapsible(this)">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-lg text-neutral">Real-Time Code Manipulation</h4>
+                    <i class="fas fa-chevron-down text-neutral-light transition-transform"></i>
+                  </div>
+                </button>
+                <div class="collapsible-content mt-4">
+                  <div class="space-y-4">
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-2">Essential Shortcuts</h5>
+                      <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-lg border">
+                          <code class="text-primary font-mono">Alt + R</code>
+                          <p class="text-neutral-light text-sm mt-1">Run/Update current code</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg border">
+                          <code class="text-primary font-mono">Alt + S</code>
+                          <p class="text-neutral-light text-sm mt-1">Stop all running loops</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-2">Loop Control</h5>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code># Stop specific loop
+stop :drums
+
+# Restart loop
+live_loop :drums do
+  # drum pattern code
+end</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Managing the Mix -->
+              <div class="mb-8 bg-gray-50 rounded-xl p-6 border border-gray-200">
+                <button class="collapsible-trigger w-full text-left" onclick="toggleCollapsible(this)">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-lg text-neutral">Managing the Mix</h4>
+                    <i class="fas fa-chevron-down text-neutral-light transition-transform"></i>
+                  </div>
+                </button>
+                <div class="collapsible-content mt-4">
+                  <div class="space-y-6">
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-3">Solo and Mute Controls</h5>
+                      <p class="text-neutral-light mb-3">Focus on specific elements or create dramatic dropouts.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code># Solo bassline (mute others)
+solo :bassline
+
+# Mute drums
+mute :drums
+
+# Unmute all
+unsolo</code></pre>
+                      </div>
+                    </div>
+
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-3">Dynamic Parameter Control</h5>
+                      <p class="text-neutral-light mb-3">Adjust parameters in real-time for evolving textures.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code># Filter sweep control
+live_loop :bass do
+  use_synth :prophet
+  play :c2, cutoff: (range 60, 120, step: 1).tick
+  sleep 0.25
+end</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Hip Hop Specific Effects -->
+              <div class="mb-8 bg-gray-50 rounded-xl p-6 border border-gray-200">
+                <button class="collapsible-trigger w-full text-left" onclick="toggleCollapsible(this)">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-lg text-neutral">Essential Hip Hop Effects</h4>
+                    <i class="fas fa-chevron-down text-neutral-light transition-transform"></i>
+                  </div>
+                </button>
+                <div class="collapsible-content mt-4">
+                  <div class="space-y-6">
+                    <!-- Reverb and Echo -->
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-3">Reverb and Echo for Space</h5>
+                      <p class="text-neutral-light mb-3">Create atmospheric depth and vintage sampled character.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code># Reverb on melodic elements
+with_fx :reverb, room: 0.8, mix: 0.4 do
+  live_loop :melody do
+    use_synth :pluck
+    play choose([:c4, :e4, :g4])
+    sleep 0.5
+  end
+end</code></pre>
+                      </div>
+                    </div>
+
+                    <!-- Distortion -->
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-3">Distortion for Grit and Texture</h5>
+                      <p class="text-neutral-light mb-3">Add aggressive character to drums and basslines.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code># Distorted drums
+with_fx :distortion, distort: 0.3 do
+  live_loop :dirty_drums do
+    sample :bd_808
+    sleep 1
+    sample :elec_hi_snare
+    sleep 1
+  end
+end</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Full Composition Example -->
+              <div class="mb-8 bg-gray-50 rounded-xl p-6 border border-gray-200">
+                <button class="collapsible-trigger w-full text-left" onclick="toggleCollapsible(this)">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-lg text-neutral">Complete Hip Hop Composition</h4>
+                    <i class="fas fa-chevron-down text-neutral-light transition-transform"></i>
+                  </div>
+                </button>
+                <div class="collapsible-content mt-4">
+                  <div class="code-block p-4 rounded-lg">
+                    <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code># Set tempo
+use_bpm 95
+
+# Drum foundation with variation
+live_loop :drums do
+  sample :bd_808
+  sleep 1
+  sample :elec_hi_snare
+  sleep 1
+  sample :bd_808
+  sleep 1
+  sample :elec_hi_snare
+  sleep 1
+end
+
+# Hi-hats with randomization
+live_loop :hats do
+  sample :drum_cymbal_closed
+  sleep 0.5
+  sample :drum_cymbal_closed if one_in(3)
+  sleep 0.5
+end
+
+# Sub-bass foundation
+live_loop :bass do
+  use_synth :prophet
+  with_fx :lpf, cutoff: 300 do
+    play :c2, sustain: 1.5, release: 0.5
+    sleep 2
+    play :e2, sustain: 1.5, release: 0.5
+    sleep 2
+  end
+end
+
+# Melodic hook with effects
+live_loop :melody do
+  with_fx :reverb, mix: 0.3 do
+    use_synth :pluck
+    play choose([:c4, :e4, :g4, :c5]), 
+         sustain: 0.5, release: 0.5
+    sleep 0.5
+  end
+end</code></pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Comparative Analysis -->
+      <section id="comparative-analysis" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-8">
+          <div class="max-w-6xl mx-auto">
+            <div class="section-divider mb-8"></div>
+            <h2 class="font-serif text-4xl font-bold text-neutral mb-8">Comparative Analysis: Strudel vs Sonic Pi</h2>
+
+            <div class="grid lg:grid-cols-2 gap-8 mb-12">
+              <!-- Strudel Strengths -->
+              <div class="bg-white rounded-xl p-8 border border-gray-200">
+                <div class="flex items-center mb-6">
+                  <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mr-4">
+                    <i class="fas fa-code-branch text-primary text-xl"></i>
+                  </div>
+                  <h3 class="font-serif text-2xl font-semibold text-primary">Strudel</h3>
+                </div>
+
+                <div class="space-y-6">
+                  <div>
+                    <h4 class="font-semibold text-neutral mb-2">Pattern-Based Architecture</h4>
+                    <p class="text-neutral-light">Functional programming approach with powerful pattern manipulation functions like <code>stack()</code>, <code>every()</code>, and <code>degradeBy()</code>.</p>
+                  </div>
+
+                  <div>
+                    <h4 class="font-semibold text-neutral mb-2">Real-Time Evolution</h4>
+                    <p class="text-neutral-light">Built-in functions for periodic variation and randomness enable dynamic pattern evolution without manual intervention.</p>
+                  </div>
+
+                  <div>
+                    <h4 class="font-semibold text-neutral mb-2">Sound Bank System</h4>
+                    <p class="text-neutral-light">Integrated <code>bank()</code> function for authentic drum machine emulation and sample organization.</p>
+                  </div>
+
+                  <div>
+                    <h4 class="font-semibold text-neutral mb-2">Hip Hop Focus</h4>
+                    <p class="text-neutral-light">Native support for classic hip hop production techniques including filtering, degradation, and polyrhythms.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sonic Pi Strengths -->
+              <div class="bg-white rounded-xl p-8 border border-gray-200">
+                <div class="flex items-center mb-6">
+                  <div class="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center mr-4">
+                    <i class="fas fa-sync-alt text-secondary text-xl"></i>
+                  </div>
+                  <h3 class="font-serif text-2xl font-semibold text-secondary">Sonic Pi</h3>
+                </div>
+
+                <div class="space-y-6">
+                  <div>
+                    <h4 class="font-semibold text-neutral mb-2">Live Loop Architecture</h4>
+                    <p class="text-neutral-light">Modular <code>live_loop</code> system allows independent control of multiple musical elements with precise timing.</p>
+                  </div>
+
+                  <div>
+                    <h4 class="font-semibold text-neutral mb-2">Built-in Synthesis</h4>
+                    <p class="text-neutral-light">Comprehensive synthesizer library with <code>use_synth</code> and extensive effects processing capabilities.</p>
+                  </div>
+
+                  <div>
+                    <h4 class="font-semibold text-neutral mb-2">Performance Controls</h4>
+                    <p class="text-neutral-light">Dedicated solo/mute functionality and real-time parameter adjustment with visual feedback.</p>
+                  </div>
+
+                  <div>
+                    <h4 class="font-semibold text-neutral mb-2">Educational Foundation</h4>
+                    <p class="text-neutral-light">Designed for learning with comprehensive documentation and gradual complexity building.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Feature Comparison Table -->
+            <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+              <div class="bg-gray-50 px-6 py-4 border-b border-gray-200">
+                <h3 class="font-semibold text-lg text-neutral">Feature Comparison Matrix</h3>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full">
+                  <thead class="bg-gray-50">
+                    <tr>
+                      <th class="px-6 py-3 text-left text-xs font-medium text-neutral-light uppercase tracking-wider">Feature</th>
+                      <th class="px-6 py-3 text-left text-xs font-medium text-primary uppercase tracking-wider">Strudel</th>
+                      <th class="px-6 py-3 text-left text-xs font-medium text-secondary uppercase tracking-wider">Sonic Pi</th>
+                    </tr>
+                  </thead>
+                  <tbody class="bg-white divide-y divide-gray-200">
+                    <tr>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-neutral">Pattern Manipulation</td>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-light">★★★★★ (Functional approach)</td>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-light">★★★☆☆ (Sequential)</td>
+                    </tr>
+                    <tr class="bg-gray-50">
+                      <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-neutral">Real-time Evolution</td>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-light">★★★★★ (Built-in functions)</td>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-light">★★★☆☆ (Manual coding)</td>
+                    </tr>
+                    <tr>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-neutral">Synthesis Engine</td>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-light">★★☆☆☆ (Basic)</td>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-light">★★★★★ (Comprehensive)</td>
+                    </tr>
+                    <tr class="bg-gray-50">
+                      <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-neutral">Performance Controls</td>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-light">★★★☆☆ (Code-based)</td>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-light">★★★★★ (Dedicated commands)</td>
+                    </tr>
+                    <tr>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-neutral">Learning Curve</td>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-light">★★★☆☆ (Functional concepts)</td>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-light">★★★★☆ (Gradual progression)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Conclusion -->
+      <section id="conclusion" class="py-16 bg-white">
+        <div class="container mx-auto px-8">
+          <div class="max-w-4xl mx-auto">
+            <div class="section-divider mb-8"></div>
+            <h2 class="font-serif text-4xl font-bold text-neutral mb-8">Conclusion</h2>
+
+            <div class="prose prose-lg max-w-none">
+              <p class="text-xl text-neutral-light leading-relaxed mb-6">
+                Live coding hip hop represents more than a technological novelty—it embodies a fundamental shift in how we conceive musical creation. Both Strudel and Sonic Pi offer distinct yet complementary approaches to this emerging art form, each unlocking different facets of the programmer-musician's creative potential.
+              </p>
+
+              <div class="bg-gradient-to-r from-primary/5 to-secondary/5 rounded-xl p-8 my-8">
+                <h3 class="font-serif text-2xl font-semibold text-neutral mb-4">Key Takeaways</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <h4 class="font-semibold text-primary mb-2">For the Functional Programmer</h4>
+                    <p class="text-neutral-light">Strudel's pattern-based architecture offers elegant solutions for creating evolving, complex hip hop beats through functions like <code>every()</code> and <code>degradeBy()</code>.</p>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold text-secondary mb-2">For the Performer</h4>
+                    <p class="text-neutral-light">Sonic Pi's <code>live_loop</code> system provides immediate control over multiple musical elements, making it ideal for dynamic, responsive performances.</p>
+                  </div>
+                </div>
+              </div>
+
+              <p class="text-lg text-neutral-light leading-relaxed mb-6">
+                The choice between platforms ultimately depends on your creative priorities: Strudel excels at creating algorithmically rich, evolving patterns with minimal code, while Sonic Pi offers more traditional musical control structures and comprehensive synthesis capabilities.
+              </p>
+
+              <div class="bg-gray-50 rounded-xl p-8 my-8">
+                <blockquote class="text-xl italic text-neutral font-serif text-center">
+                  "In live coding hip hop, the programmer becomes both composer and performer, transforming abstract algorithms into the concrete language of rhythm and flow."
+                </blockquote>
+              </div>
+
+              <p class="text-lg text-neutral-light leading-relaxed">
+                As these technologies continue to evolve, they open new pathways for musical expression that transcend traditional instrument boundaries. Whether you're drawn to Strudel's functional elegance or Sonic Pi's performative immediacy, both platforms offer compelling frameworks for exploring the intersection of code and culture in hip hop music creation.
+              </p>
+
+              <!-- Final Call to Action -->
+              <div class="mt-12 text-center">
+                <div class="inline-flex items-center space-x-4 bg-primary/10 rounded-full px-6 py-3">
+                  <i class="fas fa-play text-primary"></i>
+                  <span class="text-primary font-semibold">Start Your Live Coding Journey</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <script>
+        // Collapsible functionality
+        function toggleCollapsible(trigger) {
+            const content = trigger.nextElementSibling;
+            const icon = trigger.querySelector('i');
+            
+            if (content.classList.contains('expanded')) {
+                content.classList.remove('expanded');
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                content.classList.add('expanded');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // Smooth scrolling for TOC links
+        document.querySelectorAll('.toc-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    const offsetTop = targetElement.offsetTop - 20;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Active section highlighting
+        function updateActiveSection() {
+            const sections = document.querySelectorAll('section[id]');
+            const tocLinks = document.querySelectorAll('.toc-link');
+            
+            let currentSection = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            tocLinks.forEach(link => {
+                link.classList.remove('text-primary', 'font-semibold');
+                link.classList.add('text-neutral-light');
+                
+                if (link.getAttribute('href') === `#${currentSection}`) {
+                    link.classList.remove('text-neutral-light');
+                    link.classList.add('text-primary', 'font-semibold');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveSection);
+        window.addEventListener('load', updateActiveSection);
+    </script>
+  </body>
+
+</html>
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>The Alchemy of Code &amp; Rhythm: Live Coding Hip Hop with Strudel &amp; Sonic Pi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4338ca',
+                        secondary: '#6366f1',
+                        accent: '#8b5cf6',
+                        neutral: '#1f2937',
+                        'neutral-light': '#6b7280',
+                        'neutral-lighter': '#9ca3af'
+                    },
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(67, 56, 202, 0.1) 0%, rgba(139, 92, 246, 0.05) 100%);
+        }
+        .text-shadow {
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .code-block {
+            background: #1e293b;
+            border-left: 4px solid #4338ca;
+        }
+        .toc-fixed {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            height: 100vh;
+            background: white;
+            border-right: 1px solid #e5e7eb;
+            z-index: 50;
+            overflow-y: auto;
+            padding: 2rem 1.5rem;
+        }
+        .main-content {
+            margin-left: 280px;
+            min-height: 100vh;
+        }
+        .toc-link {
+            transition: all 0.2s ease;
+        }
+        .toc-link:hover {
+            color: #4338ca;
+            padding-left: 0.5rem;
+        }
+        .section-divider {
+            background: linear-gradient(90deg, #4338ca 0%, transparent 100%);
+            height: 2px;
+        }
+        .collapsible-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        .collapsible-content.expanded {
+            max-height: 1000px;
+        }
+    </style>
+  </head>
+
+  <body class="font-sans text-neutral bg-gray-50 overflow-x-hidden">
+
+    <!-- Fixed Table of Contents -->
+    <nav class="toc-fixed">
+      <div class="mb-8">
+        <h3 class="font-serif text-lg font-bold text-neutral mb-4">Contents</h3>
+        <ul class="space-y-2 text-sm">
+          <li>
+            <a href="#introduction" class="toc-link block text-neutral-light hover:text-primary">Introduction</a>
+          </li>
+          <li>
+            <a href="#executive-summary" class="toc-link block text-neutral-light hover:text-primary">Executive Summary</a>
+          </li>
+          <li>
+            <a href="#strudel-guide" class="toc-link block text-neutral-light hover:text-primary">Strudel Live Coding</a>
+          </li>
+          <li class="ml-4">
+            <a href="#strudel-core" class="toc-link block text-neutral-lighter hover:text-primary">Core Functions</a>
+          </li>
+          <li class="ml-4">
+            <a href="#strudel-composition" class="toc-link block text-neutral-lighter hover:text-primary">Composition Strategies</a>
+          </li>
+          <li class="ml-4">
+            <a href="#strudel-performance" class="toc-link block text-neutral-lighter hover:text-primary">Performance Techniques</a>
+          </li>
+          <li>
+            <a href="#sonic-guide" class="toc-link block text-neutral-light hover:text-primary">Sonic Pi Live Coding</a>
+          </li>
+          <li class="ml-4">
+            <a href="#sonic-core" class="toc-link block text-neutral-lighter hover:text-primary">Core Functions</a>
+          </li>
+          <li class="ml-4">
+            <a href="#sonic-composition" class="toc-link block text-neutral-lighter hover:text-primary">Composition Strategies</a>
+          </li>
+          <li class="ml-4">
+            <a href="#sonic-performance" class="toc-link block text-neutral-lighter hover:text-primary">Performance Techniques</a>
+          </li>
+          <li>
+            <a href="#comparative-analysis" class="toc-link block text-neutral-light hover:text-primary">Comparative Analysis</a>
+          </li>
+          <li>
+            <a href="#conclusion" class="toc-link block text-neutral-light hover:text-primary">Conclusion</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Hero Section -->
+      <section id="introduction" class="relative min-h-screen hero-gradient">
+        <div class="container mx-auto px-8 pt-16">
+          <!-- Bento Grid Layout -->
+          <div class="grid grid-cols-12 gap-6 h-auto">
+            <!-- Main Title Block -->
+            <div class="col-span-12 lg:col-span-8 flex flex-col justify-center">
+              <div class="space-y-6">
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-7xl font-bold text-neutral text-shadow italic leading-tight">
+                  The Alchemy of
+                  <br/>
+                  <span class="text-primary">Code &amp; Rhythm</span>
+                </h1>
+                <p class="text-lg sm:text-xl lg:text-2xl text-neutral-light font-light leading-relaxed max-w-3xl">
+                  Live coding hip hop represents a revolutionary fusion of programming artistry and musical expression, where algorithms become instruments and syntax transforms into sound.
+                </p>
+              </div>
+            </div>
+
+            <!-- Visual Element -->
+            <div class="col-span-12 lg:col-span-4 flex flex-col justify-center items-center">
+              <div class="relative w-full h-64 lg:h-80 bg-gradient-to-br from-primary/20 to-accent/20 rounded-2xl overflow-hidden">
+                <img src="https://kimi-web-img.moonshot.cn/img/schowdhury671.github.io/7a8b2290a763cb9529db236f2afe65302bea86e1.png" alt="Abstract visualization of music and code fusion" class="w-full h-full object-cover opacity-60" size="medium" aspect="wide" query="abstract music code visualization" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+              </div>
+            </div>
+
+            <!-- Key Highlights -->
+            <div class="col-span-12 grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+              <div class="bg-white/80 backdrop-blur-sm p-6 rounded-xl border border-gray-200">
+                <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                  <i class="fas fa-code text-primary text-xl"></i>
+                </div>
+                <h3 class="font-semibold text-neutral mb-2">Dual Platforms</h3>
+                <p class="text-neutral-light text-sm">Comprehensive guides for both Strudel and Sonic Pi environments</p>
+              </div>
+              <div class="bg-white/80 backdrop-blur-sm p-6 rounded-xl border border-gray-200">
+                <div class="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center mb-4">
+                  <i class="fas fa-music text-secondary text-xl"></i>
+                </div>
+                <h3 class="font-semibold text-neutral mb-2">Hip Hop Focus</h3>
+                <p class="text-neutral-light text-sm">Genre-specific patterns, effects, and composition techniques</p>
+              </div>
+              <div class="bg-white/80 backdrop-blur-sm p-6 rounded-xl border border-gray-200">
+                <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mb-4">
+                  <i class="fas fa-bolt text-accent text-xl"></i>
+                </div>
+                <h3 class="font-semibold text-neutral mb-2">Live Performance</h3>
+                <p class="text-neutral-light text-sm">Real-time coding techniques for dynamic musical expression</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Executive Summary -->
+      <section id="executive-summary" class="py-16 bg-white">
+        <div class="container mx-auto px-8">
+          <div class="max-w-4xl mx-auto">
+            <div class="section-divider mb-8"></div>
+            <h2 class="font-serif text-4xl font-bold text-neutral mb-8">Executive Summary</h2>
+
+            <div class="prose prose-lg max-w-none">
+              <p class="text-xl text-neutral-light leading-relaxed mb-6">
+                This comprehensive guide explores the intersection of programming and musical creativity through live coding hip hop using two powerful platforms: <strong>Strudel</strong> and <strong>Sonic Pi</strong>. Each system offers unique approaches to real-time music creation, from Strudel&#39;s functional, pattern-based architecture to Sonic Pi&#39;s live_loop construct for layered rhythmic manipulation.
+              </p>
+
+              <div class="grid md:grid-cols-2 gap-8 my-8">
+                <div class="bg-gray-50 p-6 rounded-xl">
+                  <h3 class="font-semibold text-primary mb-3">Strudel Focus</h3>
+                  <ul class="space-y-2 text-neutral-light">
+                    <li>• Pattern-based functional programming</li>
+                    <li>•
+                      <code class="bg-gray-200 px-2 py-1 rounded">stack()</code>,
+                      <code class="bg-gray-200 px-2 py-1 rounded">every()</code>,
+                      <code class="bg-gray-200 px-2 py-1 rounded">degradeBy()</code> functions
+                    </li>
+                    <li>• Real-time pattern evolution</li>
+                    <li>• Hip hop-specific sound manipulation</li>
+                  </ul>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-xl">
+                  <h3 class="font-semibold text-secondary mb-3">Sonic Pi Focus</h3>
+                  <ul class="space-y-2 text-neutral-light">
+                    <li>•
+                      <code class="bg-gray-200 px-2 py-1 rounded">live_loop</code> construct architecture
+                    </li>
+                    <li>• Layered rhythmic pattern control</li>
+                    <li>• Built-in synthesis and sampling</li>
+                    <li>• Real-time loop manipulation</li>
+                  </ul>
+                </div>
+              </div>
+
+              <p class="text-lg text-neutral-light leading-relaxed">
+                The guide provides practical code examples and techniques for building everything from simple grooves to complex, dynamic compositions, emphasizing both live performance capabilities and studio production workflows for hip hop music creation.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Strudel Guide -->
+      <section id="strudel-guide" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-8">
+          <div class="max-w-6xl mx-auto">
+            <div class="section-divider mb-8"></div>
+            <h2 class="font-serif text-4xl font-bold text-neutral mb-8">Strudel Live Coding: A Hip Hop Focus</h2>
+
+            <!-- Core Functions -->
+            <div id="strudel-core" class="mb-16">
+              <h3 class="font-serif text-2xl font-semibold text-primary mb-8">Core Functions and Syntax</h3>
+
+              <!-- Tempo Control -->
+              <div class="mb-8 bg-white rounded-xl p-6 border border-gray-200">
+                <button class="collapsible-trigger w-full text-left" onclick="toggleCollapsible(this)">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-lg text-neutral">Tempo Control:
+                      <code>setCps(n)</code> and
+                      <code>setCpm(n)</code>
+                    </h4>
+                    <i class="fas fa-chevron-down text-neutral-light transition-transform"></i>
+                  </div>
+                </button>
+                <div class="collapsible-content mt-4">
+                  <p class="text-neutral-light mb-4">
+                    In Strudel, the global tempo is controlled by setting the number of cycles per second (<code>setCps</code>) or cycles per minute (<code>setCpm</code>). A cycle is the fundamental unit of time, with all patterns synchronized to it.
+                    <a href="https://tilde.club/~moondog8/stuff/2024-10-24-strudel-live-code-cheat-sheet/" class="text-primary hover:underline ml-1" target="_blank">[187]</a>
+                  </p>
+                  <div class="code-block p-4 rounded-lg mb-4">
+                    <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code>// Default tempo: 1 cycle per second (60 BPM)
+setCps(1);
+
+// Set hip hop tempo (90 BPM)
+setCps(1.5); // 90 BPM / 60 seconds = 1.5 cycles per second
+
+// Alternative using cycles per minute
+setCpm(90); // Directly set to 90 BPM</code></pre>
+                  </div>
+                  <p class="text-neutral-light text-sm italic">
+                    This function is crucial for establishing the groove and feel of your track, allowing you to match classic hip hop tempos from laid-back boom-bap to modern trap.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Sound Generation -->
+              <div class="mb-8 bg-white rounded-xl p-6 border border-gray-200">
+                <button class="collapsible-trigger w-full text-left" onclick="toggleCollapsible(this)">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-lg text-neutral">Sound Generation:
+                      <code>s(&#34;pattern&#34;)</code> and
+                      <code>note(&#34;notes&#34;)</code>
+                    </h4>
+                    <i class="fas fa-chevron-down text-neutral-light transition-transform"></i>
+                  </div>
+                </button>
+                <div class="collapsible-content mt-4">
+                  <p class="text-neutral-light mb-4">
+                    The primary method for creating sound uses the <code>s()</code> function for rhythmic patterns and <code>note()</code> for melodic content.
+                    <a href="https://mirakl.tech/beats-bytes-and-basslines-an-introduction-to-live-coding-with-strudel-cc-4d378e86d5b7" class="text-primary hover:underline ml-1" target="_blank">[164]</a>
+                  </p>
+                  <div class="grid md:grid-cols-2 gap-4 mb-4">
+                    <div class="code-block p-4 rounded-lg">
+                      <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code>// Basic drum pattern
+s(&#34;bd sd&#34;) // Kick + snare, dividing cycle in two
+
+// Complex rhythm
+s(&#34;bd*3 sd hh*4 cp&#34;)</code></pre>
+                    </div>
+                    <div class="code-block p-4 rounded-lg">
+                      <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code>// Melodic patterns
+note(&#34;c e g&#34;) // C major triplet
+note(&#34;a2 c3 e3 g3&#34;) // A minor 7th</code></pre>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Layering and Structuring -->
+              <div class="mb-8 bg-white rounded-xl p-6 border border-gray-200">
+                <button class="collapsible-trigger w-full text-left" onclick="toggleCollapsible(this)">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-lg text-neutral">Layering and Structuring Patterns</h4>
+                    <i class="fas fa-chevron-down text-neutral-light transition-transform"></i>
+                  </div>
+                </button>
+                <div class="collapsible-content mt-4">
+                  <div class="space-y-6">
+                    <!-- Stack Function -->
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-2">
+                        <code>stack(pattern1, pattern2)</code>
+                      </h5>
+                      <p class="text-neutral-light mb-3">Combines multiple patterns to play simultaneously, creating layered textures.
+                        <a href="https://mirakl.tech/beats-bytes-and-basslines-an-introduction-to-live-coding-with-strudel-cc-4d378e86d5b7" class="text-primary hover:underline ml-1" target="_blank">[164]</a>
+                      </p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code>// Layer drums and hi-hats
+stack(
+  s(&#34;bd sd&#34;),           // Kick + snare
+  s(&#34;hh*8&#34;).gain(0.3)   // Hi-hats at lower volume
+)</code></pre>
+                      </div>
+                    </div>
+
+                    <!-- Every Function -->
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-2">
+                        <code>every(n, func, pattern)</code>
+                      </h5>
+                      <p class="text-neutral-light mb-3">Applies periodic variation to patterns, creating dynamic evolution over time.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code>// Double speed every 4 cycles
+every(4, x =&gt; x.speed(2), s(&#34;bd sd&#34;))
+
+// Add fill every 8 cycles
+every(8, x =&gt; x.add(s(&#34;cp*4&#34;)), mainBeat)</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Composition Strategies -->
+            <div id="strudel-composition" class="mb-16">
+              <h3 class="font-serif text-2xl font-semibold text-primary mb-8">Iterative Composition Strategies</h3>
+
+              <!-- Building Grooves -->
+              <div class="mb-8 bg-white rounded-xl p-6 border border-gray-200">
+                <button class="collapsible-trigger w-full text-left" onclick="toggleCollapsible(this)">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-lg text-neutral">Building a Groove from the Ground Up</h4>
+                    <i class="fas fa-chevron-down text-neutral-light transition-transform"></i>
+                  </div>
+                </button>
+                <div class="collapsible-content mt-4">
+                  <div class="space-y-6">
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-3">Step 1: Simple Drum Pattern</h5>
+                      <p class="text-neutral-light mb-3">Start with a foundational pattern using kick and snare.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code>// Classic boom-bap foundation
+const drums = s(&#34;bd sd bd sd&#34;).bank(&#34;RolandTR909&#34;);</code></pre>
+                      </div>
+                    </div>
+
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-3">Step 2: Add Hi-Hats and Percussion</h5>
+                      <p class="text-neutral-light mb-3">Layer rhythmic interest with controlled volume and randomness.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code>// Hi-hats with variation
+const hats = s(&#34;hh*8&#34;)
+  .gain(0.3)           // Lower volume
+  .degradeBy(0.2);     // Random removal</code></pre>
+                      </div>
+                    </div>
+
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-3">Step 3: Bassline Integration</h5>
+                      <p class="text-neutral-light mb-3">Add filtered bass for sub-heavy foundation.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code>// Sub-bass foundation
+const bass = note(&#34;c2 ~ c2 ~ e2 ~ g1 ~&#34;)
+  .sound(&#34;sawtooth&#34;)
+  .lpf(500);           // Low-pass filter</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Effects and Modulation -->
+              <div class="mb-8 bg-white rounded-xl p-6 border border-gray-200">
+                <button class="collapsible-trigger w-full text-left" onclick="toggleCollapsible(this)">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-lg text-neutral">Applying Effects and Modulation</h4>
+                    <i class="fas fa-chevron-down text-neutral-light transition-transform"></i>
+                  </div>
+                </button>
+                <div class="collapsible-content mt-4">
+                  <div class="space-y-6">
+                    <!-- Filtering -->
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-2">Filtering Basslines</h5>
+                      <p class="text-neutral-light mb-3">Shape bass sounds with low-pass filters for classic hip hop sub-bass.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code>// Classic filtered bass
+note(&#34;c2 g2 c3&#34;)
+  .sound(&#34;sine&#34;)
+  .lpf(400)     // Cutoff frequency
+  .lpq(0.8);    // Resonance</code></pre>
+                      </div>
+                    </div>
+
+                    <!-- Delay Effects -->
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-2">Delay for Space and Depth</h5>
+                      <p class="text-neutral-light mb-3">Add spatial dimension to melodic elements and vocals.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code>// Stereo delay on melodic elements
+note(&#34;c4 e4 g4&#34;)
+  .delay(0.5)           // Delay time
+  .delaytime(0.3, 0.7); // Left/right times</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Performance Techniques -->
+            <div id="strudel-performance" class="mb-16">
+              <h3 class="font-serif text-2xl font-semibold text-primary mb-8">Live Coding Performance Techniques</h3>
+
+              <!-- Real-Time Evaluation -->
+              <div class="mb-8 bg-white rounded-xl p-6 border border-gray-200">
+                <button class="collapsible-trigger w-full text-left" onclick="toggleCollapsible(this)">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-lg text-neutral">Real-Time Code Evaluation</h4>
+                    <i class="fas fa-chevron-down text-neutral-light transition-transform"></i>
+                  </div>
+                </button>
+                <div class="collapsible-content mt-4">
+                  <p class="text-neutral-light mb-4">
+                    Strudel&#39;s REPL (Read-Eval-Print Loop) environment enables immediate feedback, allowing performers to experiment and modify patterns while music plays continuously.
+                  </p>
+                  <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-4">
+                    <div class="flex">
+                      <div class="flex-shrink-0">
+                        <i class="fas fa-lightbulb text-yellow-400"></i>
+                      </div>
+                      <div class="ml-3">
+                        <p class="text-sm text-yellow-800">
+                          <strong>Performance Tip:</strong> Keep backup patterns ready and comment/uncomment layers during performance for dynamic arrangement changes.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Hip Hop Specific Patterns -->
+              <div class="mb-8 bg-white rounded-xl p-6 border border-gray-200">
+                <button class="collapsible-trigger w-full text-left" onclick="toggleCollapsible(this)">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-lg text-neutral">Hip Hop-Specific Patterns and Effects</h4>
+                    <i class="fas fa-chevron-down text-neutral-light transition-transform"></i>
+                  </div>
+                </button>
+                <div class="collapsible-content mt-4">
+                  <div class="space-y-6">
+                    <!-- Drum Machine Emulation -->
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-3">Classic Drum Machine Emulation</h5>
+                      <p class="text-neutral-light mb-3">Use <code>bank()</code> for authentic TR-808/TR-909 sounds.
+                        <a href="https://mirakl.tech/beats-bytes-and-basslines-an-introduction-to-live-coding-with-strudel-cc-4d378e86d5b7" class="text-primary hover:underline ml-1" target="_blank">[164]</a>
+                      </p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code>// Classic 909 hip hop pattern
+s(&#34;bd!2 sd!3 bd sd&#34;)
+  .bank(&#34;RolandTR909&#34;)
+  .gain(0.8);</code></pre>
+                      </div>
+                    </div>
+
+                    <!-- Organic Feel -->
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-3">Achieving an Organic, Sampled Feel</h5>
+                      <p class="text-neutral-light mb-3">Use <code>degradeBy()</code> and <code>ribbon()</code> for humanized, sampled textures.
+                        <a href="https://mirakl.tech/beats-bytes-and-basslines-an-introduction-to-live-coding-with-strudel-cc-4d378e86d5b7" class="text-primary hover:underline ml-1" target="_blank">[434]</a>
+                      </p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code>// &#34;Worn&#34; sampled texture
+s(&#34;hh*8&#34;)
+  .degradeBy(0.3)      // Random removal
+  .ribbon(40, 2);      // Polyrhythmic offset</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Full Composition Example -->
+              <div class="mb-8 bg-white rounded-xl p-6 border border-gray-200">
+                <button class="collapsible-trigger w-full text-left" onclick="toggleCollapsible(this)">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-lg text-neutral">Full Hip Hop Composition Example</h4>
+                    <i class="fas fa-chevron-down text-neutral-light transition-transform"></i>
+                  </div>
+                </button>
+                <div class="collapsible-content mt-4">
+                  <div class="code-block p-4 rounded-lg">
+                    <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code>// Set tempo to 95 BPM
+setCps(95/60/4);
+
+// Define patterns with variation
+const mainBeat = s(&#34;bd sd bd sd&#34;).bank(&#34;RolandTR909&#34;);
+const fill = s(&#34;bd*4 sd*4&#34;);
+const hats = s(&#34;hh*8&#34;).gain(0.3).degradeBy(0.2);
+const bass = note(&#34;c2 ~ c2 ~ e2 ~ g1 ~&#34;)
+  .sound(&#34;sawtooth&#34;)
+  .lpf(500)
+  .delay(0.5);
+
+// Stack and add periodic variation
+stack(
+  every(4, () =&gt; fill, mainBeat),
+  hats,
+  bass
+);</code></pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sonic Pi Guide -->
+      <section id="sonic-guide" class="py-16 bg-white">
+        <div class="container mx-auto px-8">
+          <div class="max-w-6xl mx-auto">
+            <div class="section-divider mb-8"></div>
+            <h2 class="font-serif text-4xl font-bold text-neutral mb-8">Sonic Pi Live Coding: A Hip Hop Focus</h2>
+
+            <!-- Core Functions -->
+            <div id="sonic-core" class="mb-16">
+              <h3 class="font-serif text-2xl font-semibold text-secondary mb-8">Core Functions and Syntax</h3>
+
+              <!-- Live Loop -->
+              <div class="mb-8 bg-gray-50 rounded-xl p-6 border border-gray-200">
+                <button class="collapsible-trigger w-full text-left" onclick="toggleCollapsible(this)">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-lg text-neutral">The Live Loop: The Heart of Performance</h4>
+                    <i class="fas fa-chevron-down text-neutral-light transition-transform"></i>
+                  </div>
+                </button>
+                <div class="collapsible-content mt-4">
+                  <p class="text-neutral-light mb-4">
+                    The <code>live_loop</code> is Sonic Pi&#39;s fundamental building block, creating repeating musical loops that can be modified in real-time without stopping playback.
+                  </p>
+                  <div class="code-block p-4 rounded-lg mb-4">
+                    <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code># Basic live loop structure
+live_loop :drums do
+  sample :bd_808
+  sleep 1
+  sample :elec_hi_snare
+  sleep 1
+end
+
+# Multiple synchronized loops
+live_loop :bass do
+  use_synth :prophet
+  play :c2
+  sleep 2
+end</code></pre>
+                  </div>
+                  <p class="text-neutral-light text-sm italic">
+                    This modular approach allows building complex compositions layer by layer, with each element independently controllable during performance.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Playing Sounds -->
+              <div class="mb-8 bg-gray-50 rounded-xl p-6 border border-gray-200">
+                <button class="collapsible-trigger w-full text-left" onclick="toggleCollapsible(this)">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-lg text-neutral">Playing Sounds: Notes and Samples</h4>
+                    <i class="fas fa-chevron-down text-neutral-light transition-transform"></i>
+                  </div>
+                </button>
+                <div class="collapsible-content mt-4">
+                  <div class="space-y-6">
+                    <!-- Playing Notes -->
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-2">
+                        <code>play note, options</code>
+                      </h5>
+                      <p class="text-neutral-light mb-3">Generate melodic content with note names or MIDI numbers, with optional parameters for sound shaping.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code># Simple note
+play :c4
+
+# Note with parameters
+play :c4, sustain: 0.5, release: 1, amp: 0.8
+
+# Melodic sequence
+play_pattern_timed [:c4, :e4, :g4], [1, 1, 2]</code></pre>
+                      </div>
+                    </div>
+
+                    <!-- Playing Samples -->
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-2">
+                        <code>sample name, options</code>
+                      </h5>
+                      <p class="text-neutral-light mb-3">Use pre-recorded sounds from Sonic Pi&#39;s extensive library, perfect for hip hop drum programming.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code># Basic samples
+sample :bd_808
+sample :elec_hi_snare
+
+# Manipulated samples
+sample :bd_808, rate: 0.5  // Half speed, deeper
+sample :amen_break, rate: 0.8, amp: 0.6</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sound Design -->
+              <div class="mb-8 bg-gray-50 rounded-xl p-6 border border-gray-200">
+                <button class="collapsible-trigger w-full text-left" onclick="toggleCollapsible(this)">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-lg text-neutral">Sound Design and Synthesis</h4>
+                    <i class="fas fa-chevron-down text-neutral-light transition-transform"></i>
+                  </div>
+                </button>
+                <div class="collapsible-content mt-4">
+                  <div class="space-y-6">
+                    <!-- Synth Selection -->
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-2">
+                        <code>use_synth :name</code>
+                      </h5>
+                      <p class="text-neutral-light mb-3">Select from various built-in synthesizers for different tonal characteristics.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code># Prophet for warm basslines
+use_synth :prophet
+play :c2, sustain: 2
+
+# Pluck for melodic elements
+use_synth :pluck
+play_pattern_timed [:c4, :e4, :g4], [0.5, 0.5, 1]</code></pre>
+                      </div>
+                    </div>
+
+                    <!-- Effects -->
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-2">
+                        <code>with_fx :name do ... end</code>
+                      </h5>
+                      <p class="text-neutral-light mb-3">Apply effects to blocks of code for rich sound design possibilities.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code># Reverb for space
+with_fx :reverb do
+  sample :guit_em9
+  sleep 2
+end
+
+# Distortion for grit
+with_fx :distortion, distort: 0.3 do
+  use_synth :prophet
+  play :c2, sustain: 1
+end</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Composition Strategies -->
+            <div id="sonic-composition" class="mb-16">
+              <h3 class="font-serif text-2xl font-semibold text-secondary mb-8">Iterative Composition Strategies</h3>
+
+              <!-- Layering Loops -->
+              <div class="mb-8 bg-gray-50 rounded-xl p-6 border border-gray-200">
+                <button class="collapsible-trigger w-full text-left" onclick="toggleCollapsible(this)">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-lg text-neutral">Layering Loops for a Full Beat</h4>
+                    <i class="fas fa-chevron-down text-neutral-light transition-transform"></i>
+                  </div>
+                </button>
+                <div class="collapsible-content mt-4">
+                  <div class="space-y-6">
+                    <!-- Kick and Snare -->
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-3">Creating a Kick and Snare Loop</h5>
+                      <p class="text-neutral-light mb-3">Foundation of hip hop beat with classic boom-bap pattern.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code># Classic boom-bap foundation
+live_loop :drums do
+  sample :bd_808
+  sleep 1
+  sample :elec_hi_snare
+  sleep 1
+  sample :bd_808
+  sleep 1
+  sample :elec_hi_snare
+  sleep 1
+end</code></pre>
+                      </div>
+                    </div>
+
+                    <!-- Hi-Hats with Randomization -->
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-3">Adding Hi-Hat Loop with Randomization</h5>
+                      <p class="text-neutral-light mb-3">Create another live_loop for hi-hats with probabilistic variations.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code># Hi-hats with variation
+live_loop :hats do
+  sample :drum_cymbal_closed
+  sleep 0.5
+  sample :drum_cymbal_closed if one_in(3)  // Random skip
+  sleep 0.5
+end</code></pre>
+                      </div>
+                    </div>
+
+                    <!-- Sampled Breakbeat -->
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-3">Layering Sampled Breakbeat</h5>
+                      <p class="text-neutral-light mb-3">Add vintage texture with manipulated breakbeat samples.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code># Breakbeat layer
+live_loop :breakbeat do
+  with_fx :reverb, mix: 0.3 do
+    sample :amen_break, rate: 0.85, amp: 0.4
+    sleep 4
+  end
+end</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Building Melodic Elements -->
+              <div class="mb-8 bg-gray-50 rounded-xl p-6 border border-gray-200">
+                <button class="collapsible-trigger w-full text-left" onclick="toggleCollapsible(this)">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-lg text-neutral">Building Melodic and Harmonic Elements</h4>
+                    <i class="fas fa-chevron-down text-neutral-light transition-transform"></i>
+                  </div>
+                </button>
+                <div class="collapsible-content mt-4">
+                  <div class="space-y-6">
+                    <!-- Simple Melodies -->
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-2">
+                        <code>play_pattern_timed</code>
+                      </h5>
+                      <p class="text-neutral-light mb-3">Create memorable melodic phrases with controlled rhythm.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code># Simple melodic hook
+live_loop :melody do
+  use_synth :pluck
+  play_pattern_timed [:c4, :e4, :g4, :c5], [1, 1, 1, 2]
+end</code></pre>
+                      </div>
+                    </div>
+
+                    <!-- Scales and Chords -->
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-2">Incorporating Scales and Chords</h5>
+                      <p class="text-neutral-light mb-3">Use Sonic Pi&#39;s scale and chord functions for harmonically rich content.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code># Scale-based melody
+live_loop :bassline do
+  use_synth :prophet
+  notes = scale(:c2, :minor).tick
+  play notes, sustain: 1.5, release: 0.5
+  sleep 2
+end</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Evolving Composition -->
+              <div class="mb-8 bg-gray-50 rounded-xl p-6 border border-gray-200">
+                <button class="collapsible-trigger w-full text-left" onclick="toggleCollapsible(this)">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-lg text-neutral">Evolving the Composition</h4>
+                    <i class="fas fa-chevron-down text-neutral-light transition-transform"></i>
+                  </div>
+                </button>
+                <div class="collapsible-content mt-4">
+                  <p class="text-neutral-light mb-4">
+                    Sonic Pi&#39;s real-time modification capabilities allow for dynamic evolution of musical elements during performance.
+                  </p>
+                  <div class="code-block p-4 rounded-lg mb-4">
+                    <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code># Conditional changes based on time
+live_loop :evolving_drums do
+  if tick &gt; 16  # After 16 cycles
+    sample :bd_808, rate: 1.2  // Faster kick
+  else
+    sample :bd_808
+  end
+  sleep 1
+end</code></pre>
+                  </div>
+                  <p class="text-neutral-light text-sm italic">
+                    Press Alt+R to apply code changes in real-time without stopping playback, enabling seamless transitions and dynamic improvisation.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Performance Techniques -->
+            <div id="sonic-performance" class="mb-16">
+              <h3 class="font-serif text-2xl font-semibold text-secondary mb-8">Live Coding Performance Techniques</h3>
+
+              <!-- Real-Time Manipulation -->
+              <div class="mb-8 bg-gray-50 rounded-xl p-6 border border-gray-200">
+                <button class="collapsible-trigger w-full text-left" onclick="toggleCollapsible(this)">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-lg text-neutral">Real-Time Code Manipulation</h4>
+                    <i class="fas fa-chevron-down text-neutral-light transition-transform"></i>
+                  </div>
+                </button>
+                <div class="collapsible-content mt-4">
+                  <div class="space-y-4">
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-2">Essential Shortcuts</h5>
+                      <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-lg border">
+                          <code class="text-primary font-mono">Alt + R</code>
+                          <p class="text-neutral-light text-sm mt-1">Run/Update current code</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg border">
+                          <code class="text-primary font-mono">Alt + S</code>
+                          <p class="text-neutral-light text-sm mt-1">Stop all running loops</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-2">Loop Control</h5>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code># Stop specific loop
+stop :drums
+
+# Restart loop
+live_loop :drums do
+  # drum pattern code
+end</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Managing the Mix -->
+              <div class="mb-8 bg-gray-50 rounded-xl p-6 border border-gray-200">
+                <button class="collapsible-trigger w-full text-left" onclick="toggleCollapsible(this)">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-lg text-neutral">Managing the Mix</h4>
+                    <i class="fas fa-chevron-down text-neutral-light transition-transform"></i>
+                  </div>
+                </button>
+                <div class="collapsible-content mt-4">
+                  <div class="space-y-6">
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-3">Solo and Mute Controls</h5>
+                      <p class="text-neutral-light mb-3">Focus on specific elements or create dramatic dropouts.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code># Solo bassline (mute others)
+solo :bassline
+
+# Mute drums
+mute :drums
+
+# Unmute all
+unsolo</code></pre>
+                      </div>
+                    </div>
+
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-3">Dynamic Parameter Control</h5>
+                      <p class="text-neutral-light mb-3">Adjust parameters in real-time for evolving textures.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code># Filter sweep control
+live_loop :bass do
+  use_synth :prophet
+  play :c2, cutoff: (range 60, 120, step: 1).tick
+  sleep 0.25
+end</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Hip Hop Specific Effects -->
+              <div class="mb-8 bg-gray-50 rounded-xl p-6 border border-gray-200">
+                <button class="collapsible-trigger w-full text-left" onclick="toggleCollapsible(this)">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-lg text-neutral">Essential Hip Hop Effects</h4>
+                    <i class="fas fa-chevron-down text-neutral-light transition-transform"></i>
+                  </div>
+                </button>
+                <div class="collapsible-content mt-4">
+                  <div class="space-y-6">
+                    <!-- Reverb and Echo -->
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-3">Reverb and Echo for Space</h5>
+                      <p class="text-neutral-light mb-3">Create atmospheric depth and vintage sampled character.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code># Reverb on melodic elements
+with_fx :reverb, room: 0.8, mix: 0.4 do
+  live_loop :melody do
+    use_synth :pluck
+    play choose([:c4, :e4, :g4])
+    sleep 0.5
+  end
+end</code></pre>
+                      </div>
+                    </div>
+
+                    <!-- Distortion -->
+                    <div>
+                      <h5 class="font-semibold text-neutral mb-3">Distortion for Grit and Texture</h5>
+                      <p class="text-neutral-light mb-3">Add aggressive character to drums and basslines.</p>
+                      <div class="code-block p-4 rounded-lg">
+                        <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code># Distorted drums
+with_fx :distortion, distort: 0.3 do
+  live_loop :dirty_drums do
+    sample :bd_808
+    sleep 1
+    sample :elec_hi_snare
+    sleep 1
+  end
+end</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Full Composition Example -->
+              <div class="mb-8 bg-gray-50 rounded-xl p-6 border border-gray-200">
+                <button class="collapsible-trigger w-full text-left" onclick="toggleCollapsible(this)">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-lg text-neutral">Complete Hip Hop Composition</h4>
+                    <i class="fas fa-chevron-down text-neutral-light transition-transform"></i>
+                  </div>
+                </button>
+                <div class="collapsible-content mt-4">
+                  <div class="code-block p-4 rounded-lg">
+                    <pre class="text-green-400 text-sm font-mono overflow-x-auto"><code># Set tempo
+use_bpm 95
+
+# Drum foundation with variation
+live_loop :drums do
+  sample :bd_808
+  sleep 1
+  sample :elec_hi_snare
+  sleep 1
+  sample :bd_808
+  sleep 1
+  sample :elec_hi_snare
+  sleep 1
+end
+
+# Hi-hats with randomization
+live_loop :hats do
+  sample :drum_cymbal_closed
+  sleep 0.5
+  sample :drum_cymbal_closed if one_in(3)
+  sleep 0.5
+end
+
+# Sub-bass foundation
+live_loop :bass do
+  use_synth :prophet
+  with_fx :lpf, cutoff: 300 do
+    play :c2, sustain: 1.5, release: 0.5
+    sleep 2
+    play :e2, sustain: 1.5, release: 0.5
+    sleep 2
+  end
+end
+
+# Melodic hook with effects
+live_loop :melody do
+  with_fx :reverb, mix: 0.3 do
+    use_synth :pluck
+    play choose([:c4, :e4, :g4, :c5]), 
+         sustain: 0.5, release: 0.5
+    sleep 0.5
+  end
+end</code></pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Comparative Analysis -->
+      <section id="comparative-analysis" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-8">
+          <div class="max-w-6xl mx-auto">
+            <div class="section-divider mb-8"></div>
+            <h2 class="font-serif text-4xl font-bold text-neutral mb-8">Comparative Analysis: Strudel vs Sonic Pi</h2>
+
+            <div class="grid lg:grid-cols-2 gap-8 mb-12">
+              <!-- Strudel Strengths -->
+              <div class="bg-white rounded-xl p-8 border border-gray-200">
+                <div class="flex items-center mb-6">
+                  <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mr-4">
+                    <i class="fas fa-code-branch text-primary text-xl"></i>
+                  </div>
+                  <h3 class="font-serif text-2xl font-semibold text-primary">Strudel</h3>
+                </div>
+
+                <div class="space-y-6">
+                  <div>
+                    <h4 class="font-semibold text-neutral mb-2">Pattern-Based Architecture</h4>
+                    <p class="text-neutral-light">Functional programming approach with powerful pattern manipulation functions like <code>stack()</code>, <code>every()</code>, and <code>degradeBy()</code>.</p>
+                  </div>
+
+                  <div>
+                    <h4 class="font-semibold text-neutral mb-2">Real-Time Evolution</h4>
+                    <p class="text-neutral-light">Built-in functions for periodic variation and randomness enable dynamic pattern evolution without manual intervention.</p>
+                  </div>
+
+                  <div>
+                    <h4 class="font-semibold text-neutral mb-2">Sound Bank System</h4>
+                    <p class="text-neutral-light">Integrated <code>bank()</code> function for authentic drum machine emulation and sample organization.</p>
+                  </div>
+
+                  <div>
+                    <h4 class="font-semibold text-neutral mb-2">Hip Hop Focus</h4>
+                    <p class="text-neutral-light">Native support for classic hip hop production techniques including filtering, degradation, and polyrhythms.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sonic Pi Strengths -->
+              <div class="bg-white rounded-xl p-8 border border-gray-200">
+                <div class="flex items-center mb-6">
+                  <div class="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center mr-4">
+                    <i class="fas fa-sync-alt text-secondary text-xl"></i>
+                  </div>
+                  <h3 class="font-serif text-2xl font-semibold text-secondary">Sonic Pi</h3>
+                </div>
+
+                <div class="space-y-6">
+                  <div>
+                    <h4 class="font-semibold text-neutral mb-2">Live Loop Architecture</h4>
+                    <p class="text-neutral-light">Modular <code>live_loop</code> system allows independent control of multiple musical elements with precise timing.</p>
+                  </div>
+
+                  <div>
+                    <h4 class="font-semibold text-neutral mb-2">Built-in Synthesis</h4>
+                    <p class="text-neutral-light">Comprehensive synthesizer library with <code>use_synth</code> and extensive effects processing capabilities.</p>
+                  </div>
+
+                  <div>
+                    <h4 class="font-semibold text-neutral mb-2">Performance Controls</h4>
+                    <p class="text-neutral-light">Dedicated solo/mute functionality and real-time parameter adjustment with visual feedback.</p>
+                  </div>
+
+                  <div>
+                    <h4 class="font-semibold text-neutral mb-2">Educational Foundation</h4>
+                    <p class="text-neutral-light">Designed for learning with comprehensive documentation and gradual complexity building.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Feature Comparison Table -->
+            <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+              <div class="bg-gray-50 px-6 py-4 border-b border-gray-200">
+                <h3 class="font-semibold text-lg text-neutral">Feature Comparison Matrix</h3>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full">
+                  <thead class="bg-gray-50">
+                    <tr>
+                      <th class="px-6 py-3 text-left text-xs font-medium text-neutral-light uppercase tracking-wider">Feature</th>
+                      <th class="px-6 py-3 text-left text-xs font-medium text-primary uppercase tracking-wider">Strudel</th>
+                      <th class="px-6 py-3 text-left text-xs font-medium text-secondary uppercase tracking-wider">Sonic Pi</th>
+                    </tr>
+                  </thead>
+                  <tbody class="bg-white divide-y divide-gray-200">
+                    <tr>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-neutral">Pattern Manipulation</td>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-light">★★★★★ (Functional approach)</td>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-light">★★★☆☆ (Sequential)</td>
+                    </tr>
+                    <tr class="bg-gray-50">
+                      <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-neutral">Real-time Evolution</td>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-light">★★★★★ (Built-in functions)</td>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-light">★★★☆☆ (Manual coding)</td>
+                    </tr>
+                    <tr>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-neutral">Synthesis Engine</td>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-light">★★☆☆☆ (Basic)</td>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-light">★★★★★ (Comprehensive)</td>
+                    </tr>
+                    <tr class="bg-gray-50">
+                      <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-neutral">Performance Controls</td>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-light">★★★☆☆ (Code-based)</td>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-light">★★★★★ (Dedicated commands)</td>
+                    </tr>
+                    <tr>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-neutral">Learning Curve</td>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-light">★★★☆☆ (Functional concepts)</td>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-light">★★★★☆ (Gradual progression)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Conclusion -->
+      <section id="conclusion" class="py-16 bg-white">
+        <div class="container mx-auto px-8">
+          <div class="max-w-4xl mx-auto">
+            <div class="section-divider mb-8"></div>
+            <h2 class="font-serif text-4xl font-bold text-neutral mb-8">Conclusion</h2>
+
+            <div class="prose prose-lg max-w-none">
+              <p class="text-xl text-neutral-light leading-relaxed mb-6">
+                Live coding hip hop represents more than a technological novelty—it embodies a fundamental shift in how we conceive musical creation. Both Strudel and Sonic Pi offer distinct yet complementary approaches to this emerging art form, each unlocking different facets of the programmer-musician&#39;s creative potential.
+              </p>
+
+              <div class="bg-gradient-to-r from-primary/5 to-secondary/5 rounded-xl p-8 my-8">
+                <h3 class="font-serif text-2xl font-semibold text-neutral mb-4">Key Takeaways</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <h4 class="font-semibold text-primary mb-2">For the Functional Programmer</h4>
+                    <p class="text-neutral-light">Strudel&#39;s pattern-based architecture offers elegant solutions for creating evolving, complex hip hop beats through functions like <code>every()</code> and <code>degradeBy()</code>.</p>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold text-secondary mb-2">For the Performer</h4>
+                    <p class="text-neutral-light">Sonic Pi&#39;s <code>live_loop</code> system provides immediate control over multiple musical elements, making it ideal for dynamic, responsive performances.</p>
+                  </div>
+                </div>
+              </div>
+
+              <p class="text-lg text-neutral-light leading-relaxed mb-6">
+                The choice between platforms ultimately depends on your creative priorities: Strudel excels at creating algorithmically rich, evolving patterns with minimal code, while Sonic Pi offers more traditional musical control structures and comprehensive synthesis capabilities.
+              </p>
+
+              <div class="bg-gray-50 rounded-xl p-8 my-8">
+                <blockquote class="text-xl italic text-neutral font-serif text-center">
+                  &#34;In live coding hip hop, the programmer becomes both composer and performer, transforming abstract algorithms into the concrete language of rhythm and flow.&#34;
+                </blockquote>
+              </div>
+
+              <p class="text-lg text-neutral-light leading-relaxed">
+                As these technologies continue to evolve, they open new pathways for musical expression that transcend traditional instrument boundaries. Whether you&#39;re drawn to Strudel&#39;s functional elegance or Sonic Pi&#39;s performative immediacy, both platforms offer compelling frameworks for exploring the intersection of code and culture in hip hop music creation.
+              </p>
+
+              <!-- Final Call to Action -->
+              <div class="mt-12 text-center">
+                <div class="inline-flex items-center space-x-4 bg-primary/10 rounded-full px-6 py-3">
+                  <i class="fas fa-play text-primary"></i>
+                  <span class="text-primary font-semibold">Start Your Live Coding Journey</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <script>
+        // Collapsible functionality
+        function toggleCollapsible(trigger) {
+            const content = trigger.nextElementSibling;
+            const icon = trigger.querySelector('i');
+            
+            if (content.classList.contains('expanded')) {
+                content.classList.remove('expanded');
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                content.classList.add('expanded');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // Smooth scrolling for TOC links
+        document.querySelectorAll('.toc-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    const offsetTop = targetElement.offsetTop - 20;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Active section highlighting
+        function updateActiveSection() {
+            const sections = document.querySelectorAll('section[id]');
+            const tocLinks = document.querySelectorAll('.toc-link');
+            
+            let currentSection = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            tocLinks.forEach(link => {
+                link.classList.remove('text-primary', 'font-semibold');
+                link.classList.add('text-neutral-light');
+                
+                if (link.getAttribute('href') === `#${currentSection}`) {
+                    link.classList.remove('text-neutral-light');
+                    link.classList.add('text-primary', 'font-semibold');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveSection);
+        window.addEventListener('load', updateActiveSection);
+    </script>
+  
+
+</body></html>
